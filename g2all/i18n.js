@@ -23,21 +23,25 @@
       changeTitle: "تغيير اللغة إلى الإنجليزية",
       hostKicker: "PS4 / مضيف متعدد الإصدارات",
       activationStatus: "حالة التفعيل",
-      loading: "جارٍ تحميل GoldHEN v2.4b18.13... يرجى الانتظار",
-      automaticSelection: "اختيار إصدار النظام تلقائيًا · GoldHEN v2.4b18.13",
+      loading: "جارٍ تحميل GoldHEN v2.4b19.2... يرجى الانتظار",
+      automaticSelection: "اختيار إصدار النظام تلقائيًا · GoldHEN v2.4b19.2",
       credits: "شكر خاص للمساهمين:",
       instagram: "تابعنا على Instagram",
-      onlyPS4: "متاح فقط لجهاز PS4 بإصدارات النظام 5.05 و7.00 إلى 14.00",
+      onlyPS4: "متاح فقط لجهاز PS4 بإصدارات النظام 5.05 و7.00 إلى 14.02",
       unsupportedFirmware: "إصدار النظام غير مدعوم:",
       contentMissing: "تعذر العثور على المحتوى. امسح بيانات المتصفح ثم أعد تثبيت الكاش.",
       previewSafe: "وضع المعاينة الآمن — لن يتم تشغيل الاستغلال أو تحميل GoldHEN.",
-      loaded: "تم تحميل GoldHEN v2.4b18.13 بنجاح.",
+      loaded: "تم تحميل GoldHEN v2.4b19.2 بنجاح.",
       alreadyLoaded: "GoldHEN محمّل بالفعل.",
       failedRestart: "فشل التحميل. أعد تشغيل جهاز PS4 ثم حاول مرة أخرى.",
       failedReopen: "فشل التحميل. أغلق المتصفح وأعد فتحه ثم حاول مرة أخرى.",
       noOffsets: "لا تتوفر offsets لهذا الإصدار:",
-      cacheStarting: "جارٍ بدء تثبيت الكاش دون إنترنت لـ GoldHEN v2.4b18.13...",
+      cacheStarting: "جارٍ بدء تثبيت الكاش دون إنترنت لـ GoldHEN v2.4b19.2...",
       cacheInstalling: "جارٍ تثبيت الكاش دون إنترنت:",
+      cacheLabelStarting: "جارٍ بدء تثبيت الكاش",
+      cacheLabelProgress: "جارٍ تثبيت الكاش",
+      cacheLabelSuccess: "تم تثبيت الكاش بنجاح",
+      cacheLabelError: "فشل تثبيت الكاش",
       cacheSuccess: "✅ تم تثبيت الكاش بنجاح",
       cacheReady: "يمكنك الآن استخدام الصفحة دون اتصال بالإنترنت.",
       cacheReopen: "أغلق المتصفح ثم أعد فتحه.",
@@ -53,21 +57,25 @@
       changeTitle: "Change language to Arabic",
       hostKicker: "PS4 / MULTI-FIRMWARE HOST",
       activationStatus: "ACTIVATION STATUS",
-      loading: "Loading GoldHEN v2.4b18.13... Please wait",
-      automaticSelection: "Automatic firmware selection · GoldHEN v2.4b18.13",
+      loading: "Loading GoldHEN v2.4b19.2... Please wait",
+      automaticSelection: "Automatic firmware selection · GoldHEN v2.4b19.2",
       credits: "Special thanks to contributors:",
       instagram: "Follow us on Instagram",
-      onlyPS4: "Only for PS4 with Firmware 5.05 and 7.00 to 14.00",
+      onlyPS4: "Only for PS4 with Firmware 5.05 and 7.00 to 14.02",
       unsupportedFirmware: "Unsupported Firmware:",
       contentMissing: "Content not found. Clear browser data and reinstall the cache.",
       previewSafe: "Safe preview mode — exploit routing and GoldHEN loading are disabled.",
-      loaded: "GoldHEN v2.4b18.13 loaded successfully.",
+      loaded: "GoldHEN v2.4b19.2 loaded successfully.",
       alreadyLoaded: "GoldHEN is already loaded.",
       failedRestart: "Loading failed. Restart your PS4 and try again.",
       failedReopen: "Loading failed. Close and reopen the browser, then try again.",
       noOffsets: "No offsets are available for this firmware:",
-      cacheStarting: "Starting offline cache installation for GoldHEN v2.4b18.13...",
+      cacheStarting: "Starting offline cache installation for GoldHEN v2.4b19.2...",
       cacheInstalling: "Installing Offline Cache:",
+      cacheLabelStarting: "Starting Cache Installation",
+      cacheLabelProgress: "Installing Cache",
+      cacheLabelSuccess: "Cache Installed Successfully",
+      cacheLabelError: "Cache Installation Failed",
       cacheSuccess: "✅ Cache installed successfully",
       cacheReady: "You can now use this page without an Internet connection.",
       cacheReopen: "Close and reopen your browser.",
@@ -77,13 +85,13 @@
   };
 
   var exactMessages = {
-    "GoldHEN v2.4b18.13 Loaded ...": "loaded",
+    "GoldHEN v2.4b19.2 Loaded ...": "loaded",
     "GoldHEN is Already Loaded ...": "alreadyLoaded",
     "Failed to Load! Restart Your Console ...": "failedRestart",
     "Failed to Load! Reopen the Browser ...": "failedReopen",
     "Content not Found! - Clear Browser Data and Re-Install Cache ...": "contentMissing",
-    "Only for PS4 with Firmware 5.05 and 7.00 to 14.00": "onlyPS4",
-    "Loading GoldHEN v2.4b18.13... Please Wait": "loading"
+    "Only for PS4 with Firmware 5.05 and 7.00 to 14.02": "onlyPS4",
+    "Loading GoldHEN v2.4b19.2... Please Wait": "loading"
   };
 
   var technicalMessages = {
@@ -257,6 +265,9 @@
       "html[dir=rtl] .brand,html[dir=rtl] .subtitle{direction:ltr;text-align:left;}" +
       "html[dir=rtl] .kicker,html[dir=rtl] .activation-label,html[dir=rtl] #msgs,html[dir=rtl] .meta,html[dir=rtl] .credits{direction:rtl;text-align:right;}" +
       "html[dir=rtl] .qr-panel{direction:rtl;}" +
+      ".ltr-handle{direction:ltr;unicode-bidi:embed;}" +
+      ".qr-panel .ltr-handle,.credits .ltr-handle{display:inline;margin-top:0;}" +
+      "html[dir=rtl] .cache-shell #msgs{direction:rtl;text-align:center;}" +
       "@media(max-width:650px){.ps-language-card{width:94%;padding:30px 18px 25px}.ps-language-button{display:block;width:100%;margin:10px 0}.ps-language-logo{font-size:25px}.ps-language-title{font-size:24px}#ps-language-switch{left:10px;bottom:10px;}}";
     document.getElementsByTagName("head")[0].appendChild(style);
   }

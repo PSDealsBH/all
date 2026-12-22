@@ -1,0 +1,20 @@
+CACHE MANIFEST
+# PS_DEALS_BH Offline Cache Revision: wobkot-fw14.02-b19.2-ui-r1
+
+CACHE:
+../index.html
+../img.jpg
+../style.css
+goldhen_2.4b19.2.bin
+index.html
+i18n.js
+wobkot/kernel.js
+wobkot/main.js
+wobkot/misc.js
+wobkot/userland.js
+wobkot/worker.js
+wobkot/ps4/afterglow.js
+wobkot/ps4/impl.js
+
+NETWORK:
+*

@@ -1,14 +1,14 @@
 CACHE MANIFEST
-# PS_DEALS_BH Offline Cache Revision: 505-fw14-b18.13-i18n-cache-switch-r4
+# PS_DEALS_BH Offline Cache Revision: 505-fw14.02-b19.2-ui-r1
 
-CACHE: 
+CACHE:
 ../index.html
 ../img.jpg
 ../style.css
-goldhen_2.4b18.13.bin
+goldhen_2.4b19.2.bin
 index.html
 i18n.js
-505\exploit.js
+505/exploit.js
 
-NETWORK: 
-* 
+NETWORK:
+*
