@@ -186,27 +186,21 @@
   }
 
   function watchVisibleMessages() {
-    if (!window.MutationObserver || !document.body) return;
-    var observer = new window.MutationObserver(function (changes) {
+    if (!window.MutationObserver) return;
+    var target = document.getElementById("msgs");
+    if (!target) return;
+    var observer = new window.MutationObserver(function () {
       if (messageGuard) return;
-      var i;
-      for (i = 0; i < changes.length; i++) {
-        var node = changes[i].target;
-        var element = node.nodeType === 1 ? node : node.parentNode;
-        if (!element) continue;
-        if (element.id === "msgs" || element.id === "state" || /(^|\s)state(\s|$)/.test(element.className || "")) {
-          var raw = element.textContent || element.innerText || "";
-          if (element.id === "msgs") element.setAttribute("data-i18n-original", raw);
-          var translated = localizeMessage(raw);
-          if (translated !== raw) {
-            messageGuard = true;
-            element.textContent = translated;
-            messageGuard = false;
-          }
-        }
+      var raw = target.textContent || target.innerText || "";
+      target.setAttribute("data-i18n-original", raw);
+      var translated = localizeMessage(raw);
+      if (translated !== raw) {
+        messageGuard = true;
+        target.textContent = translated;
+        messageGuard = false;
       }
     });
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    observer.observe(target, { childList: true, characterData: true });
   }
 
   function installAlertLocalization() {
@@ -251,7 +245,7 @@
     style.textContent =
       "#ps-language-overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;display:table;width:100%;height:100%;background:rgba(1,8,17,.92);}" +
       ".ps-language-center{display:table-cell;vertical-align:middle;text-align:center;padding:20px;}" +
-      ".ps-language-card{box-sizing:border-box;width:86%;max-width:540px;margin:0 auto;padding:38px 34px 32px;border:1px solid #497da1;border-radius:16px;background:#061626;box-shadow:0 22px 65px rgba(0,0,0,.65);color:#edf7ff;font-family:Arial,sans-serif;}" +
+      ".ps-language-card{box-sizing:border-box;width:86%;max-width:540px;margin:0 auto;padding:38px 34px 32px;border:1px solid #497da1;border-radius:16px;background:#061626;box-shadow:0 12px 28px rgba(0,0,0,.55);color:#edf7ff;font-family:Arial,sans-serif;}" +
       ".ps-language-logo{margin:0 0 8px;color:#fff;font-size:31px;font-weight:bold;letter-spacing:2px;direction:ltr;}" +
       ".ps-language-title{margin:24px 0 8px;color:#e7c68f;font-size:28px;}" +
       ".ps-language-subtitle{margin:0 0 26px;color:#9ac9e4;font-size:16px;}" +
