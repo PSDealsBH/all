@@ -1,81 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS_DEALS_BH | GoldHEN Multi FW</title>
-<link rel="stylesheet" href="../style.css">
-<script src="i18n.js"></script>
-<style>
-html { overflow: auto; }
-body {
-  box-sizing: border-box;
-  min-height: 100vh;
-  margin: 0;
-  padding: 36px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #edf7ff;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(90deg, rgba(2, 9, 18, .36), rgba(2, 9, 18, .12) 25%, rgba(2, 9, 18, .1) 75%, rgba(2, 9, 18, .36));
-}
-.stage {
-  box-sizing: border-box;
-  width: 90%;
-  max-width: 740px;
-  padding: 54px 55px 42px;
-  border: 1px solid #497da1;
-  border-radius: 18px;
-  background: rgba(5, 18, 31, .95);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .48);
-  text-align: left;
-}
-.kicker { margin: 0 0 24px; color: #9ac9e4; font-size: 12px; font-weight: bold; letter-spacing: 4px; }
-.brand { margin: 0; color: #fff; font-size: 52px; line-height: 1.1; letter-spacing: 2px; text-shadow: none; }
-.subtitle { margin: 10px 0 40px; color: #a5d7ef; font-size: 19px; letter-spacing: 2px; }
-.activation {
-  padding: 28px 30px;
-  border: 1px solid #34617d;
-  border-left: 4px solid #cfa666;
-  border-radius: 10px;
-  background: #081a2a;
-}
-.activation-label { margin: 0 0 14px; color: #d5ad72; font-size: 11px; font-weight: bold; letter-spacing: 3px; }
-#msgs { margin: 0; min-height: 64px; color: #eaf6ff; font-size: 24px; line-height: 1.4; text-shadow: none; overflow-wrap: break-word; }
-.meta { margin: 25px 0 0; color: #8aaec4; font-size: 12px; letter-spacing: 1px; }
-.credits { margin: 35px 0 0; color: #7c9db0; font-size: 11px; line-height: 1.5; }
-.qr-panel {
-  position: fixed;
-  top: 7%;
-  right: 4%;
-  width: 136px;
-  padding: 10px;
-  border: 1px solid #c49a5b;
-  border-radius: 10px;
-  background: #061626;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, .35);
-  text-align: center;
-}
-.qr-panel img { display: block; width: 100%; height: auto; background: #fff; border-radius: 3px; }
-.qr-panel span { display: block; margin-top: 8px; color: #e7c68f; font-size: 11px; line-height: 1.4; }
-.ltr-handle { direction: ltr; unicode-bidi: embed; }
-.qr-panel .ltr-handle, .credits .ltr-handle { display: inline; margin-top: 0; }
-@media (max-width: 1050px) {
-  .qr-panel { top: 14px; right: 14px; width: 96px; padding: 6px; }
-  .qr-panel span { font-size: 9px; }
-}
-@media (max-width: 650px) {
-  body { padding: 130px 12px 24px; align-items: flex-start; }
-  .stage { width: 100%; padding: 38px 20px 30px; }
-  .brand { font-size: 36px; }
-  .subtitle { font-size: 15px; margin-bottom: 28px; }
-  .activation { padding: 22px 18px; }
-  #msgs { font-size: 20px; }
-  .qr-panel { width: 78px; }
-  .qr-panel span { font-size: 8px; }
-}
-</style>
+<title>psdealsbh | PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <script>
@@ -89,19 +16,12 @@ function onScriptError() {
     msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
 }
 
-var routeFirmwareStarted = false;
-
-function routeFirmware() {
-    if (routeFirmwareStarted) return;
-    routeFirmwareStarted = true;
-
-    if (!isPS4) {
+if (!isPS4) {
+    document.addEventListener("DOMContentLoaded", () => {
         msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
-        return;
-    }
-
-    var cacheStatus = window.applicationCache ? window.applicationCache.status : 0;
-    if (cacheStatus == 0) {
+    });
+} else {
+    if (window.applicationCache.status == '0') {
         if (fwNum == 5.05 || fwNum == 5.07) {
             window.location.replace("cache505.html");
         } else if (fwNum >= 7.00 && fwNum <= 8.52) {
@@ -109,7 +29,9 @@ function routeFirmware() {
         } else if (fwNum >= 9.00 && fwNum <= 14.02) {
             window.location.replace("cachewobkot.html");
         } else {
-            msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+            });
         }
     } else {
         if (fwNum == 5.05 || fwNum == 5.07) {
@@ -133,52 +55,14 @@ function routeFirmware() {
         }
     }
 }
-
-function showSafePreviewStatus() {
-    msgs.innerHTML = window.PSDealsI18n.t("previewSafe");
-}
-
-function beginPageFlow() {
-    var query = window.location.search || "";
-    var previewLanguage = !isPS4 && query.indexOf("languagePreview=1") !== -1;
-    var resetPreview = query.indexOf("resetLanguage=1") !== -1;
-    if (previewLanguage && window.PSDealsI18n) {
-        if (resetPreview) window.PSDealsI18n.clearChoice();
-        window.PSDealsI18n.init({
-            onReady: showSafePreviewStatus,
-            onChange: showSafePreviewStatus
-        });
-        return;
-    }
-
-    if (isPS4 && window.PSDealsI18n) {
-        window.PSDealsI18n.init({ onReady: routeFirmware });
-        return;
-    }
-
-    routeFirmware();
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", beginPageFlow, false);
-} else {
-    setTimeout(beginPageFlow, 0);
-}
 </script>
-<main class="stage">
-  <p class="kicker" data-i18n="hostKicker">PS4 / MULTI-FIRMWARE HOST</p>
-  <h1 class="brand">PS_DEALS_BH</h1>
-  <p class="subtitle">GoldHEN Multi FW</p>
-  <section class="activation" aria-label="Activation status" data-i18n-aria="activationStatus">
-    <p class="activation-label" data-i18n="activationStatus">ACTIVATION STATUS</p>
-    <h1 id=msgs data-i18n-original="Loading GoldHEN v2.4b19.2... Please Wait">Loading GoldHEN v2.4b19.2... Please Wait</h1>
-  </section>
-  <p class="meta" data-i18n="automaticSelection">Automatic firmware selection · GoldHEN v2.4b19.2</p>
-  <p class="credits"><span data-i18n="credits">Special thanks to contributors:</span> <bdi class="ltr-handle" dir="ltr">@_AlAzif, ChendoChap, @Kameleonre_, SiSTR0, @Prb29327239 and Abc.</bdi></p>
-</main>
-<aside class="qr-panel" aria-label="PS_DEALS_BH Instagram">
-  <img src="../instagram-qr.jpeg" alt="PS_DEALS_BH Instagram QR">
-  <span><span data-i18n="instagram">Follow us on Instagram</span><br><bdi class="ltr-handle" dir="ltr">@PS_DEALS_BH</bdi></span>
-</aside>
+<h1>psdealsbh | PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host</h1>
+<hr>
+<br>
+<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b19.2... Please Wait</h1>
+<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
+<script>
+</script>
+<div class="ps-qr"><img src="../instagram-qr.jpeg" alt="psdealsbh Instagram"><span>@psdealsbh</span></div>
 </body>
 </html>

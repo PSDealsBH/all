@@ -1,15 +1,12 @@
 CACHE MANIFEST
-# PS_DEALS_BH Offline Cache Revision: wobkot-fw14.02-b19.2-ui-lite-r2
+# psdealsbh-b19.2-clean-r1
 
 CACHE:
-../
-../index.html
-../img.jpg
+GoldHEN.svg
+style.css
 ../instagram-qr.jpeg
-../style.css
 goldhen_2.4b19.2.bin
 index.html
-i18n.js
 wobkot/kernel.js
 wobkot/main.js
 wobkot/misc.js
