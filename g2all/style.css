@@ -1,99 +1,365 @@
-html {
-    background-color: #080809;
-    color: #ffffff;
-    text-align: center;
+/* PS Deals BH — Ultra-Lightweight Neon Gaming Theme (Pure CSS Background: 0 MB Bitmap RAM) */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
+    background-color: #030a12;
+    color: #eaf4fb;
+    font-family: Arial, "Segoe UI", Tahoma, sans-serif;
+    text-align: center;
 }
 
 body {
     position: relative;
-    width: 100%;
-    height: 100vh;
-    min-height: 100%;
-    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
     padding: 0;
-    overflow: hidden;
-    background-color: #080809;
+    background-color: #030a12;
     background-image:
-        linear-gradient(
-            90deg,
-            #080809 0%,
-            rgba(8, 8, 9, 0.85) 8%,
-            rgba(8, 8, 9, 0) 22%,
-            rgba(8, 8, 9, 0) 78%,
-            rgba(8, 8, 9, 0.85) 92%,
-            #080809 100%
-        ),
-        linear-gradient(
-            180deg,
-            rgba(155, 20, 45, 0.48) 0%,
-            rgba(130, 16, 37, 0.34) 3.4%,
-            rgba(95, 12, 28, 0.20) 6.8%,
-            rgba(58, 8, 17, 0.09) 10.1%,
-            rgba(26, 4, 10, 0.03) 12.8%,
-            rgba(8, 8, 9, 0) 15%
-        );
-    background-position: center top;
-    background-repeat: no-repeat;
-    transform: translateZ(0);
-    color: white;
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-}
-
-h1 {
-    position: relative;
-    z-index: 1;
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-    font-weight: normal;
-    letter-spacing: 0;
-    font-size: 25px;
-    color: white;
+        radial-gradient(ellipse 60% 55% at 10% 18%, rgba(46, 230, 125, 0.22) 0%, rgba(46, 230, 125, 0) 70%),
+        radial-gradient(ellipse 60% 55% at 90% 18%, rgba(14, 165, 233, 0.24) 0%, rgba(14, 165, 233, 0) 70%),
+        radial-gradient(ellipse 55% 45% at 50% 95%, rgba(14, 165, 233, 0.16) 0%, rgba(46, 230, 125, 0.08) 45%, rgba(3, 10, 18, 0) 75%),
+        linear-gradient(rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(46, 230, 125, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
 }
 
 a {
     text-decoration: none;
+    color: inherit;
 }
 
-hr {
-    width: 92%;
-    margin-left: auto;
-    margin-right: auto;
-    border: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, #76202f, #b52b43, #76202f, transparent);
+/* Top Brand Bar */
+.ps-topbar {
+    width: 100%;
+    padding: 13px 26px;
+    background: rgba(5, 16, 28, 0.88);
+    border-bottom: 1px solid #163b54;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 5;
 }
 
-#msgs::after {
+.ps-topbar::after {
     content: "";
     position: absolute;
-    top: 100%;
-    left: 50%;
-    width: 380px;
-    height: 380px;
-    margin-top: 37px;
-    margin-left: -190px;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        url("GoldHEN.svg") center no-repeat,
-        radial-gradient(circle closest-side,
-            rgba(108, 23, 42, 1.000) 0%,
-            rgba(108, 23, 42, 0.968) 10%,
-            rgba(108, 23, 42, 0.876) 20%,
-            rgba(108, 23, 42, 0.739) 30%,
-            rgba(108, 23, 42, 0.578) 40%,
-            rgba(108, 23, 42, 0.414) 50%,
-            rgba(108, 23, 42, 0.265) 60%,
-            rgba(108, 23, 42, 0.146) 70%,
-            rgba(108, 23, 42, 0.062) 80%,
-            rgba(108, 23, 42, 0.015) 90%,
-            rgba(108, 23, 42, 0.000) 100%);
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #2ee67d 28%, #0ea5e9 72%, transparent 100%);
 }
 
-@media (orientation: portrait) {
-    body {
-        background-size: 100% 100%, 100% 780px;
-    }
+.ps-topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+    color: #fff;
 }
 
-.ps-qr{position:fixed;top:52px;right:20px;width:96px;padding:6px;border:1px solid #76202f;border-radius:6px;background:#080809;text-align:center;z-index:10;}.ps-qr img{display:block;width:100%;height:auto;background:#fff;border-radius:3px;}.ps-qr span{display:block;margin-top:4px;color:#fff;font-size:11px;font-family:Arial,sans-serif;}
+.ps-topbar-en {
+    color: #eef6fc;
+    direction: ltr;
+}
+
+.ps-topbar-en b {
+    color: #22d3ee;
+}
+
+.ps-topbar-sep {
+    color: #2ee67d;
+    font-weight: normal;
+}
+
+.ps-topbar-ar {
+    color: #b7f5d0;
+    font-size: 15px;
+    direction: rtl;
+}
+
+.ps-fw-pill {
+    padding: 5px 13px;
+    border: 1px solid #1e607a;
+    border-radius: 999px;
+    background: rgba(8, 28, 44, 0.9);
+    color: #7ee8ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    direction: ltr;
+}
+
+/* Center Hero Stage */
+.ps-main {
+    width: 100%;
+    max-width: 760px;
+    padding: 12px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    z-index: 2;
+}
+
+/* Official Logo Ring */
+.ps-logo-wrap {
+    width: 178px;
+    height: 178px;
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2ee67d 0%, #0ea5e9 55%, #22d3ee 100%);
+    margin-bottom: 14px;
+}
+
+.ps-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #040c14;
+}
+
+.ps-title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #ffffff;
+    direction: ltr;
+}
+
+.ps-title span {
+    color: #2ee67d;
+}
+
+.ps-title-ar {
+    margin: 4px 0 6px;
+    font-size: 19px;
+    font-weight: bold;
+    color: #7ce4ff;
+    direction: rtl;
+}
+
+.ps-tagline {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: #a9c7d9;
+    line-height: 1.5;
+    direction: rtl;
+}
+
+.ps-tagline-en {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #79a1b8;
+    letter-spacing: 0.6px;
+    direction: ltr;
+}
+
+/* Status Card (keeps #msgs untouched for exploit/cache scripts) */
+.ps-status-card {
+    width: 100%;
+    max-width: 640px;
+    padding: 18px 24px;
+    border: 1px solid #1b4f6e;
+    border-left: 4px solid #2ee67d;
+    border-radius: 12px;
+    background: rgba(6, 19, 33, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+}
+
+.ps-status-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.ps-status-kicker {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #2ee67d;
+    text-transform: uppercase;
+}
+
+#msgs {
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.4;
+    color: #ffffff;
+    overflow-wrap: break-word;
+    direction: ltr;
+    text-align: left;
+}
+
+.ps-hen-badge {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: radial-gradient(circle, rgba(46, 230, 125, 0.16) 0%, rgba(14, 165, 233, 0.10) 60%, transparent 100%);
+    border: 1px solid #184966;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+}
+
+.ps-hen-badge img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Contact Row (WhatsApp + Instagram handle) */
+.ps-contacts {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    direction: ltr;
+}
+
+.ps-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid #1e5e50;
+    background: rgba(7, 36, 30, 0.85);
+    color: #6df2a6;
+}
+
+.ps-pill-ig {
+    border-color: #1c5878;
+    background: rgba(7, 29, 46, 0.85);
+    color: #7ee2ff;
+}
+
+/* Floating Instagram QR Card */
+.ps-qr {
+    position: fixed;
+    top: 72px;
+    right: 22px;
+    width: 112px;
+    padding: 8px;
+    border: 1px solid #22d3ee;
+    border-radius: 10px;
+    background: rgba(5, 16, 28, 0.94);
+    text-align: center;
+    z-index: 10;
+}
+
+.ps-qr img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: 4px;
+}
+
+.ps-qr span {
+    display: block;
+    margin-top: 6px;
+    color: #2ee67d;
+    font-size: 11px;
+    font-weight: bold;
+    direction: ltr;
+}
+
+.ps-qr small {
+    display: block;
+    margin-top: 1px;
+    color: #9ec4d9;
+    font-size: 9px;
+    direction: rtl;
+}
+
+/* Footer Credits */
+.ps-footer {
+    width: 100%;
+    padding: 10px 20px;
+    background: rgba(4, 13, 23, 0.86);
+    border-top: 1px solid #133147;
+    font-size: 12px;
+    color: #82a4b8;
+    z-index: 5;
+}
+
+.ps-footer a {
+    color: #2ee67d;
+    margin: 0 6px;
+    font-weight: bold;
+}
+
+.ps-footer .dev {
+    color: #d6eaf5;
+    margin: 0 6px;
+}
+
+.ps-footer-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 10px;
+    color: #5b7e94;
+}
+
+/* Responsive tweaks for smaller screens */
+@media (max-width: 980px) {
+    .ps-qr { top: 64px; right: 12px; width: 98px; padding: 6px; }
+    .ps-logo-wrap { width: 132px; height: 132px; margin-bottom: 10px; }
+}
+
+@media (max-height: 620px) {
+    .ps-topbar { padding: 9px 20px; }
+    .ps-main { padding: 6px 20px; }
+    .ps-logo-wrap { width: 116px; height: 116px; padding: 3px; margin-bottom: 8px; }
+    .ps-title { font-size: 26px; }
+    .ps-title-ar { font-size: 16px; margin: 2px 0 4px; }
+    .ps-tagline { font-size: 12px; margin: 0 0 10px; }
+    .ps-status-card { padding: 12px 18px; }
+    #msgs { font-size: 19px; }
+    .ps-hen-badge { width: 54px; height: 54px; }
+    .ps-contacts { margin-top: 9px; }
+    .ps-pill { padding: 4px 12px; font-size: 11px; }
+    .ps-footer { padding: 6px 16px; font-size: 11px; }
+    .ps-footer-sub { display: none; }
+}
+
+@media (max-width: 680px) {
+    .ps-topbar { padding: 10px 14px; }
+    .ps-topbar-ar { display: none; }
+    .ps-qr { display: none; }
+    .ps-logo-wrap { width: 124px; height: 124px; }
+    .ps-title { font-size: 25px; }
+    .ps-title-ar { font-size: 16px; }
+    .ps-status-card { padding: 14px 16px; }
+    #msgs { font-size: 18px; }
+    .ps-hen-badge { width: 52px; height: 52px; }
+}
